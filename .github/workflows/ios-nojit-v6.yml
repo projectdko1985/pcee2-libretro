@@ -7,7 +7,7 @@ on:
 jobs:
   build_ios:
     name: "iOS arm64"
-    runs-on: macos-15
+    runs-on: macos-15-intel
     continue-on-error: false
     timeout-minutes: 320
     steps:
@@ -28,7 +28,7 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: ~/deps
-          key: ios-arm64-libretro-static-deps ${{ hashFiles('pcee2-libretro/scripts/build-deps-macos.sh', 'pcee2-libretro/scripts/deps.versions') }}
+          key: ios-arm64-intel-libretro-static-deps ${{ hashFiles('pcee2-libretro/scripts/build-deps-macos.sh', 'pcee2-libretro/scripts/deps.versions') }}
 
       - name: Build Dependencies
         if: steps.cache-deps.outputs.cache-hit != 'true'
@@ -39,7 +39,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: ~/deps
-          key: ios-arm64-libretro-static-deps ${{ hashFiles('pcee2-libretro/scripts/build-deps-macos.sh', 'pcee2-libretro/scripts/deps.versions') }}
+          key: ios-arm64-intel-libretro-static-deps ${{ hashFiles('pcee2-libretro/scripts/build-deps-macos.sh', 'pcee2-libretro/scripts/deps.versions') }}
 
       - name: Generate CMake
         run: |
