@@ -9,6 +9,7 @@
 #include "common/HostSys.h"
 
 #include <cstdio>
+#include <cstdlib>
 #include <csignal>
 #include <cerrno>
 #include <fcntl.h>
@@ -81,7 +82,15 @@ std::string HostSys::GetFileMappingName(const char* prefix)
 
 void* HostSys::CreateSharedMemory(const char* name, size_t size)
 {
-#if defined(__ANDROID__)
+#if defined(IOS)
+        const char* tmp = std::getenv("TMPDIR");
+        if (!tmp || !*tmp) return nullptr;
+        std::string path = std::string(tmp) + "/pcee2-XXXXXX";
+        int fd = mkstemp(path.data());
+        if (fd < 0) { std::fprintf(stderr, "iOS mkstemp failed: %d\n", errno); return nullptr; }
+        if (unlink(path.c_str()) != 0 || ftruncate(fd, static_cast<off_t>(size)) != 0) { std::fprintf(stderr, "iOS shared memory setup failed: %d\n", errno); close(fd); return nullptr; }
+        return reinterpret_cast<void*>(static_cast<intptr_t>(fd));
+#elif defined(__ANDROID__)
 	// Bionic has no shm_open; anonymous shared memory comes from ashmem here.
 	// ASharedMemory_create is the supported way in, but it is API 26 and the
 	// core builds against 24, so it is reached through dlsym and the raw

@@ -493,7 +493,11 @@ __ri void _nVifUnpackLoop(const u8* data)
 		{
 			//DevCon.WriteLn("SSE Unpack!");
 			uint cl3 = std::min(vif.cl, 3);
-			fnbase[cl3](dest, data);
+			#if defined(IOS)
+                        ft(dest, data);
+#else
+                        fnbase[cl3](dest, data);
+#endif
 		}
 
 		vif.tag.addr += 16;

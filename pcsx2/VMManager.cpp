@@ -3018,7 +3018,9 @@ void VMManager::InitializeCPUProviders()
 	CpuMicroVU1.Reserve();
 #endif
 
-	VifUnpackSSE_Init();
+	#if !defined(IOS)
+        VifUnpackSSE_Init();
+#endif
 }
 
 void VMManager::ShutdownCPUProviders()
@@ -3096,8 +3098,10 @@ void VMManager::Internal::ClearCPUExecutionCaches()
 	// even when not the active provider, so their emit cursors start clean on each VM
 	// reset (Cpu->Reset()/psxCpu->Reset() above only reset the interpreters when the
 	// recs aren't selected).
+#if !defined(IOS)
 	recCpu.Reset();
 	psxRec.Reset();
+#endif
 
 	// (Phase 7.8) mVU's VU0 needs to be properly initialized for macro mode even if it's
 	// not used for micro mode (mirrors the x86 branch above).

@@ -103,7 +103,7 @@ bool SysMemory::AllocateMemoryMap()
 		return false;
 	}
 
-	if (!(s_memory_mapping_area = SharedMemoryMappingArea::Create(HostMemoryMap::MainSize + (NX_CODE_APART ? 0 : HostMemoryMap::CodeSize), true)))
+	if (!(s_memory_mapping_area = SharedMemoryMappingArea::Create(HostMemoryMap::MainSize + (NX_CODE_APART ? 0 : HostMemoryMap::CodeSize), false)))
 	{
 		Host::ReportErrorAsync("Error", "Failed to map main memory.");
 		ReleaseMemoryMap();
@@ -120,7 +120,7 @@ bool SysMemory::AllocateMemoryMap()
 #ifdef PCSX2_SPLIT_CODE
 	if ((s_code_memory = HostSys::AllocateCode(HostMemoryMap::CodeSize)) == nullptr)
 #else
-	if ((s_code_memory = s_memory_mapping_area->Map(nullptr, 0, s_memory_mapping_area->OffsetPointer(HostMemoryMap::MainSize), HostMemoryMap::CodeSize, PageAccess_Any())) == nullptr)
+	if ((s_code_memory = s_memory_mapping_area->Map(nullptr, 0, s_memory_mapping_area->OffsetPointer(HostMemoryMap::MainSize), HostMemoryMap::CodeSize, PageAccess_ReadWrite())) == nullptr)
 #endif
 	{
 		Host::ReportErrorAsync("Error", "Failed to allocate code memory.");

@@ -1289,7 +1289,7 @@ void* GSAllocateWrappedMemory(size_t size, size_t repeat)
 	pxAssert(s_shm_fd == -1);
 
 	const char* file_name = "/GS.mem";
-#if defined(__ANDROID__)
+#if defined(__ANDROID__) || defined(IOS)
 	// No shm_open in bionic: HostSys hands back an ashmem descriptor instead,
 	// whose size is fixed when it is created rather than by ftruncate.
 	void* handle = HostSys::CreateSharedMemory(file_name, repeat * size);
